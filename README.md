@@ -38,13 +38,13 @@ FORGE is a cross-modal, privileged-learning framework for glaucoma endophenotypi
 
 ![Correlation matrices](figures/Fig4.png)
 
-**Fig. 4.** Absolute Pearson correlation matrices of the continuous latent dimensions for FCM (15D) and GMM (20D) in the UK Biobank (UKBB) and Mass General Brigham Biobank (MGBB). Insets show the distribution of pairwise |r| values, with mean |r|, maximum |r|, and the percentage of pairs with |r| > 0.5 annotated. The structure is broadly consistent across cohorts and clustering methods.
+**Fig. 3.** Absolute Pearson correlation matrices of the continuous latent dimensions for FCM (15D) and GMM (20D) in the UK Biobank (UKBB) and Mass General Brigham Biobank (MGBB). Insets show the distribution of pairwise |r| values, with mean |r|, maximum |r|, and the percentage of pairs with |r| > 0.5 annotated. The structure is broadly consistent across cohorts and clustering methods.
 
 ### Four lines of genetic evidence prioritize 27 genes
 
 ![Gene prioritization](figures/fig7_gene_prioritization.png)
 
-**Fig. 7.** (A) Support from MAGMA gene-based association, S-PrediXcan/S-MultiXcan transcriptome- and splicing-wide association, colocalization and SMR for the 27 genes supported by at least two analyses. *ARHGEF7*, *CNKSR3* and *ADCY5* (orange) are at loci novel to POAG, IOP and our previous OCT-only endophenotype GWAS. (B) Locus-comparison plots at those three loci (retina cis-eQTL vs. GWAS −log₁₀ P), with SuSiE 95 % credible-set members and the coloc shared variant.
+**Fig. 4.** (A) Support from MAGMA gene-based association, S-PrediXcan/S-MultiXcan transcriptome- and splicing-wide association, colocalization and SMR for the 27 genes supported by at least two analyses. *ARHGEF7*, *CNKSR3* and *ADCY5* (orange) are at loci novel to POAG, IOP and our previous OCT-only endophenotype GWAS. (B) Locus-comparison plots at those three loci (retina cis-eQTL vs. GWAS −log₁₀ P), with SuSiE 95 % credible-set members and the coloc shared variant.
 
 ## Repository layout
 
@@ -223,3 +223,6 @@ export FORGE=/path/to/FORGE/validation_and_genetics OUT=/path/to/results SUMSTAT
 | Phenotypic validity | `phenotypic_validation/associations.py`, `incremental_auc.py` | 16 outcomes in three families (rank-inverse-normal exposures, LRT, BH-FDR); four cumulative ridge-logistic models, nested 5-fold CV × 5 seeds, DeLong tests, permuted-endophenotype control |
 | Heritability | `heritability/ldsc.sh`, `greml.sh`, `rg_rp.py`, `meff.py`, `novf_compare.py` | LDSC (HapMap 3) and GCTA-GREML h²; genetic vs phenotypic correlation over the 105 pairs; Li-Ji M_eff = 5; VF-guided vs no-VF h² Z (Mann-Whitney) |
 | Novelty | `novelty/proxies.py`, `novelty/classify.py` | LD proxies (r² ≥ 0.2 / 0.8; UKBB and MGBB panels); LEAD > PROXY > PROXIMITY > novel against POAG / IOP / GWAS Catalog / prior OCT-only endophenotype GWAS |
+| Post-GWAS | `post-gwas/finemap/`, `gene/`, `coloc/`, `smr/` | SuSiE-RSS, MAGMA, S-PrediXcan/S-MultiXcan, coloc, SMR/HEIDI |
+
+All scripts are documented at the top of the file. See the paper for full methods.
