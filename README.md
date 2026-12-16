@@ -34,6 +34,12 @@ FORGE is a cross-modal, privileged-learning framework for glaucoma endophenotypi
 
 **Fig. 2.** (A, B) Latent-space projections and cluster assignments for FCM (9 clusters, 15D) and GMM (13 clusters, 20D), with VF guidance (left) vs. the OCT-only ablation (right). (C) Clustering quality metrics on the held-out MEE test partition (n = 538): composite score, Silhouette, normalized Calinski–Harabasz, inverted Davies–Bouldin and diversity score. The gain is consistent across every metric and both clustering algorithms.
 
+### Cross-cohort correlation structure of the learned endophenotypes
+
+![Correlation matrices](figures/Fig4.png)
+
+**Fig. 4.** Absolute Pearson correlation matrices of the continuous latent dimensions for FCM (15D) and GMM (20D) in the UK Biobank (UKBB) and Mass General Brigham Biobank (MGBB). Insets show the distribution of pairwise |r| values, with mean |r|, maximum |r|, and the percentage of pairs with |r| > 0.5 annotated. The structure is broadly consistent across cohorts and clustering methods.
+
 ### Four lines of genetic evidence prioritize 27 genes
 
 ![Gene prioritization](figures/fig7_gene_prioritization.png)
@@ -71,6 +77,7 @@ FORGE/
 └── figures/
     ├── fig1_forge_framework.png
     ├── fig2_vf_guidance_ablation.png
+    ├── Fig4.png
     └── fig7_gene_prioritization.png
 ```
 
@@ -215,41 +222,4 @@ export FORGE=/path/to/FORGE/validation_and_genetics OUT=/path/to/results SUMSTAT
 | Loci | `gwas/clump.sh`, `gwas/define_loci.py`, `gwas/regions.py` | per-trait clumping (r² < 0.1, ±500 kb, P < 5×10⁻⁸), pooled re-clumping → 53 loci / 41 regions; GENCODE v47 nearest gene; region table for fine-mapping, coloc and SMR |
 | Phenotypic validity | `phenotypic_validation/associations.py`, `incremental_auc.py` | 16 outcomes in three families (rank-inverse-normal exposures, LRT, BH-FDR); four cumulative ridge-logistic models, nested 5-fold CV × 5 seeds, DeLong tests, permuted-endophenotype control |
 | Heritability | `heritability/ldsc.sh`, `greml.sh`, `rg_rp.py`, `meff.py`, `novf_compare.py` | LDSC (HapMap 3) and GCTA-GREML h²; genetic vs phenotypic correlation over the 105 pairs; Li-Ji M_eff = 5; VF-guided vs no-VF h² Z (Mann-Whitney) |
-| Novelty | `novelty/proxies.py`, `novelty/classify.py` | LD proxies (r² ≥ 0.2 / 0.8; UKBB and MGBB panels); LEAD > PROXY > PROXIMITY > novel against POAG / IOP / GWAS Catalog / prior OCT-only GWAS → 23 novel loci |
-| MGBB replication | `mgbb/pheno_covar.py`, `glm.sh`, `lambda_gc.py`, `replication.py`, `clinical.py` | KING unrelated Europeans (n = 711), PLINK 2 `--glm` on RINT axes; sign concordance (locus-block permutation), r and Deming slope (locus-block bootstrap), per-pair power; POAG logistic regression (n = 435) |
-| Fine-mapping | `post-gwas/finemap/get_ukb_ld.sh`, `alkes_windows.py`, `build_ld.py`, `extract_regions.py`, `finemap.py` + `susie_rss.R`, `summarise.py` | SuSiE-RSS (L = 10, 95 % coverage) with UK Biobank 3 Mb LD windows; 47 credible sets in 40 regions |
-| Gene-based / TWAS | `post-gwas/gene/gene_ref.py`, `magma.sh`, `magma_summary.py`, `twas_prep.py`, `twas_run.sh`, `twas_summary.py`, `tissues.txt` | MAGMA v1.10 (35 kb / 10 kb window, 1000G EUR); S-PrediXcan × 18 tissues × {expression, splicing} → S-MultiXcan; thresholds 0.05/(features × 15) and 0.05/(features × M_eff) |
-| Colocalization | `post-gwas/coloc/fetch_qtl.py`, `coloc_gtex.R`, `retina_extract.sh`, `coloc_retina.R`, `coloc_summary.py`, `locuscompare.py` | coloc v5.2.3: SuSiE-based (`coloc.bf_bf`) against eQTL Catalogue GTEx v8, `coloc.abf` against EyeGEx retina; call rule PP4 ≥ 0.8, PP4/(PP3+PP4) ≥ 0.9, ≥ 500 shared variants; locus-compare confirmation |
-| SMR | `post-gwas/smr/windows.py`, `ld_reference.sh`, `fetch_eqtlcat.sh`, `gtex_besd.py`, `retina_besd.py`, `make_ma.py`, `run_smr.sh`, `smr_summary.py` | SMR v1.03 + HEIDI (P > 0.05) with retina (225 tests), GTEx expression and GTEx splicing families |
-
-A putative causal gene is one supported by at least two of MAGMA, S-MultiXcan, colocalization and SMR; this yields the **27 genes** of Fig. 7, three of which (*ARHGEF7*, *CNKSR3*, *ADCY5*) sit at novel loci. ECLIPSER cell-type enrichment (Fig. 8) was run with the Segrè-lab Snakemake implementation and is not duplicated here.
-
-**External tools and references** (installed separately, paths given by environment variables): REGENIE v4.1.2, PLINK 1.9 / 2.0, LDSC, GCTA v1.94.1, MAGMA v1.10, MetaXcan v0.7.5 (a small numpy-2 compatibility patch is included in `post-gwas/gene/`), SMR v1.03, R 4.4 with susieR 0.14.2 and coloc 5.2.3; GENCODE v44/v47, HapMap 3 SNP list, 1000 Genomes Phase 3, UK Biobank LD windows (Weissbrod et al.), GTEx v8 MASHR models, eQTL Catalogue QTS000015, EyeGEx retina eQTL, and the published POAG / IOP association lists used as the novelty reference. UK Biobank and MGB Biobank individual-level data are available only through their access procedures.
-
-## Citation
-
-If you use FORGE, please cite:
-
-```bibtex
-@article{moradi2026forge,
-  title   = {FORGE: Functionally guided OCT Representation for Glaucoma Endophenotyping},
-  author  = {Moradi, Mousa and Chen, Liyin and Zhao, Yan and Sekimitsu, Sayuri and Bineshfar, Niloufar and
-             Wiggs, Janey L. and Eslami, Mohammad and Wang, Mengyu and Elze, Tobias and Segr{\`e}, Ayellet V. and
-             Zebardast, Nazlee},
-  year    = {2026},
-  Preprint    = {https://www.medrxiv.org/content/10.64898/2026.05.08.26352729v3}
-}
-```
-
-## Data and code availability
-
-* Code: this repository (https://github.com/Mousamoradi/FORGE).
-* Data supporting the findings can be obtained from the corresponding author upon reasonable request. UK Biobank GWAS summary statistics for the 15 endophenotypes will be shared publicly upon publication.
-
-## Acknowledgments
-
-This research was funded by the National Institutes of Health (R01 EY036518, R01 EY030575, R01 EY038687, R01 EY036222, and P30 EY003790) and Research to Prevent Blindness. This research was conducted using the UK Biobank Resource and the Mass General Brigham Biobank.
-
-## License
-
-Released under the [MIT License](LICENSE).
+| Novelty | `novelty/proxies.py`, `novelty/classify.py` | LD proxies (r² ≥ 0.2 / 0.8; UKBB and MGBB panels); LEAD > PROXY > PROXIMITY > novel against POAG / IOP / GWAS Catalog / prior OCT-only endophenotype GWAS |
